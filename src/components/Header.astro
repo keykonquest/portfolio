@@ -3,28 +3,31 @@ import signature from '../images/white-signature.png';
 import menuIcon from '../images/hamburger.svg';
 import download from '../images/download.png';
 import closeIcon from '../images/close.svg';
+import resume from '../files/pillorskemari_resume.pdf';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <nav id="navbar" aria-label="Main navigation">
-  <a href="/portfolio" class="navbar-brand">
+  <a href={base} class="navbar-brand">
     <img src={signature.src} alt="Ke'Mari Pillors signature logo" />
   </a>
 
   <ul class="navbar-list">
-      <li><a href="/portfolio#projects">Projects</a></li>
-      <li><a href="/portfolio/about">About</a></li>
-      <li><a href="/portfolio#contact">Contact</a></li>
-      <li><a href="/portfolio/src/files/pillorskemari_resume.pdf" download>Resume <img class='download' src={download.src}></a></li>
+      <li><a href={`${base}#projects`}>Projects</a></li>
+      <li><a href={`${base}/about`}>About</a></li>
+      <li><a href={`${base}#contact`}>Contact</a></li>
+      <li><a href={`${base}${resume}`} download>Resume <img class='download' src={download.src}></a></li>
   </ul>
 
   <div id="mobile-menu" class="navbar-menu" inert>
     <div class="navbar-panel" aria-hidden="true"></div>
 
     <ul class="mobile-navbar-list">
-      <li><a href="/portfolio#projects">Projects</a></li>
-      <li><a href="/portfolio/about">About</a></li>
-      <li><a href="/portfolio#contact">Contact</a></li>
-      <li><a href="/portfolio/src/files/pillorskemari_resume.pdf" download><img class='download' src={download.src}> Resume</a></li>
+      <li><a href={`${base}#projects`}>Projects</a></li>
+      <li><a href={`${base}/about`}>About</a></li>
+      <li><a href={`${base}#contact`}>Contact</a></li>
+      <li><a href={`${base}${resume}`} download><img class='download' src={download.src}> Resume</a></li>
     </ul>
   </div>
 
