@@ -4,6 +4,8 @@
 const timeline = document.querySelector<HTMLElement>('#timeline');
 const bullets = document.querySelectorAll<HTMLElement>(
     '#timeline .experience-box .bullet');
+import spiderBullet from '../images/spider.png';
+
 
 const markerPositions: number[] = [];
 let lastFrameTime = 0;
@@ -45,7 +47,7 @@ function createTravelingMarkers(): void {
     for (let i = 0; i < positions.length - 1; i++) {
         const marker = document.createElement('img');
     
-        marker.src = '/src/images/spider.png';
+        marker.src = `${spiderBullet.src}`;
         marker.alt = 'Traveling marker';
         marker.classList.add('traveling-bullet');
         marker.setAttribute('aria-hidden', 'true');

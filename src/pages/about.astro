@@ -7,6 +7,8 @@ import CertCard from '../components/CertCard.astro';
 import EduCard from '../components/EduCard.astro';
 import { experience, iconBucket, certifications, education } from '../config'
 
+import aboutImage from '../images/about-image.webp';
+
 ---
 
 <BaseLayout title="About Me">
@@ -26,7 +28,7 @@ import { experience, iconBucket, certifications, education } from '../config'
         </div>
         
         <div class="about-image">
-          <img src="/src/images/about-image.webp" id="about-portrait">
+          <img src={aboutImage.src} alt="Ke'Mari About Page Portrait" id="about-portrait">
         </div>
         
     </section>

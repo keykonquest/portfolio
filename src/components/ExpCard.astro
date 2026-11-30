@@ -1,6 +1,8 @@
 
 ---
 const { company, position, duration, skills, bullets } = Astro.props;
+
+import spiderBullet from '../images/spider.png';
 ---
 
 <div class="experience-box">
@@ -9,7 +11,7 @@ const { company, position, duration, skills, bullets } = Astro.props;
     <p>{duration}</p>
 
     <img
-        src="/src/images/spider.png"
+        src={spiderBullet.src}
         alt="bullet point icon with a spider"
         class="bullet"
         aria-hidden="true"

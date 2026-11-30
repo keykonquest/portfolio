@@ -1,6 +1,9 @@
 ---
 
 import { currentYear } from '../config';
+import copy from '../images/copy.png';
+import linkedIn from '../images/icons/socials/linkedin.svg';
+import github from '../images/icons/socials/github.svg';
 
 ---
 
@@ -12,7 +15,7 @@ import { currentYear } from '../config';
             All Welcome.</h4>
             <button class="email" data-copy="kemaripillors@gmail.com">
                 <h5 class="email-text">kemaripillors@gmail.com </h5>
-                <img src="/src/images/copy.png" alt="Copy Email" />
+                <img src={copy.src} alt="Copy Email" />
             </button>
             <dialog id="email-notif">email copied!</dialog>
         </div>
@@ -74,8 +77,8 @@ import { currentYear } from '../config';
         </div>
         <div class="footer-links">
             <ul class="socials">
-                <li><a href="https://www.linkedin.com/in/kemari-p-137727260/" rel="noopener" target="_blank"><img src="/src/images/icons/socials/linkedin.svg" alt="linkedin"></a></li>
-                <li><a href="https://github.com/keykonquest" rel="noopener" target="_blank"><img src="/src/images/icons/socials/github.svg" alt="Github"></a></li>
+                <li><a href="https://www.linkedin.com/in/kemari-p-137727260/" rel="noopener" target="_blank"><img src={linkedIn.src} alt="linkedin"></a></li>
+                <li><a href="https://github.com/keykonquest" rel="noopener" target="_blank"><img src={github.src} alt="Github"></a></li>
             </ul>
         </div>
     </section>

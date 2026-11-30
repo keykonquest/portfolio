@@ -8,6 +8,8 @@ const { title, modes } = Astro.props;
 
 const pageCount = Object.keys(modes).length;
 const hasMultiplePages = pageCount > 1;
+
+import close from '../images/close.svg';
 ---
 
 <dialog class="project-modal" aria-label={`${title} gallery`} closedby="any">
@@ -16,7 +18,7 @@ const hasMultiplePages = pageCount > 1;
         type="button"
         class="project-modal-close"
         aria-label="Close gallery">
-            <img src="/src/images/close.svg" />
+            <img src={close.src} />
     </button>
 
     <div class="swiper">

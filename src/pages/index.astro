@@ -5,6 +5,10 @@ import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../config';
 
+import homeImage from '../images/home-image.webp';
+import designBulb from '../images/design-bulb.png';
+import devBulb from '../images/dev-bulb2.png';
+
 ---
 
 <BaseLayout title="Design & Devolopment Portfolio">
@@ -21,7 +25,7 @@ import { projects } from '../config';
 			that are effective, secure, and captivating.</p>
 	  </div>
 	  <div class="hero-portrait">
-		<img src="/src/images/home-image.webp" id="hero-portrait" alt="Ke'Mari Pillors portrait">
+		<img src={homeImage.src} id="hero-portrait" alt="Ke'Mari Pillors portrait">
 	  </div>
 	  <div class="cta-box">
 		<a class="cta" href="#contact">Hire Me</a>
@@ -32,11 +36,11 @@ import { projects } from '../config';
 		<h2 id="topic-heading">A specialist in...</h2>
 		<div class="project-buttons">
 			<button type="button" aria-pressed="false" data-project-button = 0 id="button1">
-				<img src="/src/images/design-bulb.png" id="design-button" alt="Design section selector">
+				<img src={designBulb.src} id="design-button" alt="Design section selector">
 			</button>
 
 			<button type="button" aria-pressed="true" data-project-button = 1 id="button2" class="active">
-				<img src="/src/images/dev-bulb2.png" id="dev-button" alt="Development section button">
+				<img src={devBulb.src} id="dev-button" alt="Development section button">
 			</button>
 
 			{projects.map((category, categoryIndex) => (

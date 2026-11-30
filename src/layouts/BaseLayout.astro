@@ -1,5 +1,7 @@
 ---
 import { ShaderBackground } from "../components/bgShader";
+import returnToTop from '../images/up-arrow.svg';
+import '../styles/main.scss';
 
 interface Props {
     title: string;
@@ -22,12 +24,11 @@ const { title } = Astro.props;
         <meta name="keywords" content="Ke'Mari, Pillors, web, design, development, cybersecurity, graphic design, software, developer, python, html, css, 
         javascript, node.js, flask, rest api, portfolio, projects, resume">
         <meta name="robots" content="index, Follow"/>
-        <link rel="stylesheet" href="/src/styles/main.scss">
     </head>
 
     <body>
         <a class="to-top" href="#navbar" aria-label="Back to top" hidden>
-            <img src="/src/images/up-arrow.svg" alt="Back to top" />
+            <img src={returnToTop.src} alt="Back to top" />
         </a>
         <div class="shader-background" aria-hidden="true">
             <ShaderBackground client:only="react" />
