@@ -1,0 +1,67 @@
+---
+import ProjectModal from "./ProjectModal.astro";
+import type { Project } from '../config';
+
+
+import 'swiper/css';
+import 'swiper/css/navigation';
+
+interface Props extends Project {
+    reverse?: boolean;
+}
+
+const { reverse = false, className="", ...project } = Astro.props;
+
+---
+
+<article class:list={['project-card', className, { reverse }]}>
+  <!-- Project content -->
+    <div class="project-content">
+        <div class="project-text">
+            <h3 class="project-title">{project.title} ({project.year})</h3>
+            <p class="project-description">{project.description}</p>
+            {project.icons?.length > 0 && (
+            <div class="icons">
+                {project.icons.map((icon: string) => (
+                    <img src={icon} alt="" class="icon" />
+                ))}
+            </div>
+        )}
+            <div class="project-links">
+                {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" class="project-link">
+                    GitHub
+                    </a>
+                )}
+                {project.demo && (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" class="project-link">
+                    Live Demo
+                    </a>
+                )}
+            </div>
+        </div>
+
+        <div class="project-image">
+            <button 
+            type="button"
+            class="project-modal-trigger"
+            aria-label={`View ${project.title} gallery`}>
+
+                <img src={project.image} alt={project.title} class="project-thumbnail" />
+
+            </button>
+        </div>
+
+    </div>
+
+    <div class="modal-container">
+        <ProjectModal {...project} />
+    </div>
+
+</article>
+
+<script>
+    
+    
+</script>
+<script src="/src/scripts/modalElements.ts"></script>

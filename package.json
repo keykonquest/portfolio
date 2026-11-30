@@ -1,0 +1,27 @@
+{
+  "name": "kp-portfolio",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.1",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.4.2",
+    "react-dom": "^19.3.1",
+    "swiper": "^14.4.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "sass": "^1.106.1",
+    "sass-embedded": "^1.106.1"
+  }
+}

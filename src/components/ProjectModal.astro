@@ -1,0 +1,44 @@
+---
+interface Props {
+    title: string;
+    modes: Record<string, string[]>;
+}
+
+const { title, modes } = Astro.props;
+
+const pageCount = Object.keys(modes).length;
+const hasMultiplePages = pageCount > 1;
+---
+
+<dialog class="project-modal" aria-label={`${title} gallery`} closedby="any">
+
+    <button
+        type="button"
+        class="project-modal-close"
+        aria-label="Close gallery">
+            <img src="/src/images/close.svg" />
+    </button>
+
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            {Object.entries(modes).map(([page, images]) => (
+                <div class="swiper-slide">
+                    {images.map((image, index) => (
+                        <img
+                            src={image}
+                            alt={`${title} - Page ${page}, Image ${index + 1}`}
+                        />
+                    ))}
+                </div>
+            ))}
+        </div>
+
+        {hasMultiplePages && (
+            <>
+                <div class="swiper-pagination"></div>
+                <button type="button" class="swiper-button-prev" aria-label="Previous page"></button>
+                <button type="button" class="swiper-button-next" aria-label="Next page"></button>
+            </>
+        )}
+    </div>
+</dialog>

@@ -1,0 +1,43 @@
+---
+import signature from '../images/white-signature.png';
+import menuIcon from '../images/hamburger.svg';
+import download from '../images/download.png';
+import closeIcon from '../images/close.svg';
+---
+
+<nav id="navbar" aria-label="Main navigation">
+  <a href="/portfolio" class="navbar-brand">
+    <img src={signature.src} alt="Ke'Mari Pillors signature logo" />
+  </a>
+
+  <ul class="navbar-list">
+      <li><a href="/portfolio#projects">Projects</a></li>
+      <li><a href="/portfolio/about">About</a></li>
+      <li><a href="/portfolio#contact">Contact</a></li>
+      <li><a href="/portfolio/src/files/pillorskemari_resume.pdf" download>Resume <img class='download' src={download.src}></a></li>
+  </ul>
+
+  <div id="mobile-menu" class="navbar-menu" inert>
+    <div class="navbar-panel" aria-hidden="true"></div>
+
+    <ul class="mobile-navbar-list">
+      <li><a href="/portfolio#projects">Projects</a></li>
+      <li><a href="/portfolio/about">About</a></li>
+      <li><a href="/portfolio#contact">Contact</a></li>
+      <li><a href="/portfolio/src/files/pillorskemari_resume.pdf" download><img class='download' src={download.src}> Resume</a></li>
+    </ul>
+  </div>
+
+  <button
+    id="menu-toggle"
+    class="menu-toggle"
+    type="button"
+    aria-label="Open navigation"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+  >
+    <img class="icon-open" src={menuIcon.src} alt="" />
+    <img class="icon-close" id="close" src={closeIcon.src} alt="" />
+  </button>
+</nav>
+

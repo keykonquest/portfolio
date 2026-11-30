@@ -1,0 +1,23 @@
+---
+const {  ...edu } = Astro.props;
+---
+
+<article class:list={['edu-card']}>
+
+  <!-- Project content -->
+    <div class="edu-content">
+
+        <div class="edu-text">
+            <h4 class="institution">{edu.institution}</h4>
+            <h3 class="degree">{edu.degree}</h3>
+        </div>
+
+        <div class="edu-image">
+
+            <img src={edu.image} alt={edu.name} class="school-logo" />
+
+        </div>
+
+    </div>
+
+</article>

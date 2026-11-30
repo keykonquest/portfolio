@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ExpCard from '../components/ExpCard.astro';
+import CertCard from '../components/CertCard.astro';
+import EduCard from '../components/EduCard.astro';
+import { experience, iconBucket, certifications, education } from '../config'
+
+---
+
+<BaseLayout title="About Me">
+  <Header />
+
+  <main id="about">
+    
+    <section id="pro-summary">
+        <div class="summary">
+            <p>Detail-oriented IT professional and U.S. Army veteran with experience in technical operations, troubleshooting, and software development. 
+              Skilled in JavaScript, Python, Node.js, and RESTful APIs, with expanding expertise in cybersecurity and cloud technologies. Passionate about advancing 
+              in software engineering and ethical hacking by applying emerging technologies and secure development practices to create innovative, reliable solutions.</p>
+            <span class="jump">
+              <p>Jump to: </p>
+              <p><span><a href="#skills">Skills</a></span> | <span><a href="#certs">Certifications</a></span> | <span><a href="#education">Education</a></span></p>
+            </span>
+        </div>
+        
+        <div class="about-image">
+          <img src="/src/images/about-image.webp" id="about-portrait">
+        </div>
+        
+    </section>
+
+    <section id="experience">
+      <div id="timeline">
+
+        {experience.map((job) => (
+            <div class="container">
+                <ExpCard {...job} />
+            </div>
+        ))}
+      
+      </div>
+    </section>
+    <hr>
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-type" id="hard-skills">
+        <h3 class="hardskills">Hard Skills</h3>
+      
+        <div class="skills-container">
+
+          <div class="skill-category">
+            <h4>Programming Languages</h4>
+            <ul class="skill-list">
+              <li><p>JavaScript</p><img src={iconBucket.JavaScript} alt="JavaScript"></li>
+              <li><p>Python</p><img src={iconBucket.Python} alt="Python"></li>
+              <li><p>HTML/CSS</p><img src={iconBucket.HTML} alt="HTML"></li>
+              <li><p>SQL</p><img src={iconBucket.Database} alt="Database"></li>
+              <li><p>Bash/ Shell Scripting</p><img src={iconBucket.Bash} alt="Bash"></li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h4>Frameworks & Libraries</h4>
+            <ul class="skill-list">
+              <li><p>Node.js</p><img src={iconBucket.Node} alt="Node.js"></li>
+              <li><p>Flask</p><img src={iconBucket.Flask} alt="Flask"></li>
+              <li><p>Express.js</p><img src={iconBucket.Express} alt="Express"></li>
+              <li><p>Astro</p><img src={iconBucket.Astro} alt="Astro"></li>
+              <li><p>Bootstrap</p><img src={iconBucket.Bootstrap} alt="Bootstrap"></li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h4>Tools & Technologies</h4>
+            <ul class="skill-list">
+              <li><p>Git & GitHub</p><img src={iconBucket.Git} alt="Git & Github"></li>
+              <li><p>Docker</p><img src={iconBucket.Docker} alt="Docker"></li>
+              <li><p>AWS & Azure</p><img src={iconBucket.Cloud} alt="AWS & Azure"></li>
+              <li><p>Linux/Unix Systems</p><img src={iconBucket.Linux} alt="Linux/ Unix systems"></li>
+              <li><p>RESTful APIs</p><img src={iconBucket.API} alt="RESTful APIs"></li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h4>Cybersecurity Skills</h4>
+            <ul class="skill-list">
+              <li><p>Network Security</p><img src={iconBucket.Wireshark} alt="Network security"></li>
+              <li><p>Application Security</p><img src={iconBucket.XSS} alt="Application security"></li>
+              <li><p>PenTesting</p><img src={iconBucket.Hacker} alt="Penetration Testing"></li>
+              <li><p>Vulnerability Assessment</p><img src={iconBucket.Security} alt="Vulnerability Assessment"></li>
+              <li><p>Identity and Access Management</p><img src={iconBucket.Access} alt="Identity and Access Management"></li>
+            </ul>
+          </div>
+        </div>
+      
+      </div>
+
+      <div class="skills-type" id="soft-skills">
+        <h3 class="softskills">Soft Skills</h3>
+      
+        <div class="skills-container">
+
+          <div class="skill-category">
+            <h4>Communication</h4>
+            <ul class="skill-list">
+              <li><p>Technical Writing</p></li>
+              <li><p>Influence</p></li>
+              <li><p>Active Listening</p></li>
+              <li><p>Collaboration</p></li>
+              <li><p>Diplomacy</p></li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h4>Problem-Solving</h4>
+            <ul class="skill-list">
+              <li><p>Critical Thinking</p></li>
+              <li><p>Analytical Skills</p></li>
+              <li><p>Decision Making</p></li>
+              <li><p>Creativity</p></li>
+              <li><p>Adaptability</p></li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h4>Leadership & Management</h4>
+            <ul class="skill-list">
+              <li><p>Team Building</p></li>
+              <li><p>Team Leadership</p></li>
+              <li><p>Change Management</p></li>
+              <li><p>Strategic Planning</p></li>
+              <li><p>Initiative</p></li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h4>Morals & Ethics</h4>
+            <ul class="skill-list">
+              <li><p>Persistence</p></li>
+              <li><p>Punctuality</p></li>
+              <li><p>Follow Through</p></li>
+              <li><p>Patience</p></li>
+              <li><p>Empathy</p></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <hr>
+    <section id="certs">
+      <h2>Certifications</h2>
+
+      {certifications.map((cert, index) => (
+          <CertCard
+              {...cert}
+              reverse={(index + 1) % 2 === 0}
+          />
+      ))}
+    </section>
+    <hr>
+    <section id="education">
+      <h2>Education</h2>
+
+      {education.map((edu) => (
+          <EduCard
+              {...edu}
+          />
+      ))}
+
+    </section>
+
+    <script src="/src/scripts/fadingElements.ts"></script>
+    <script src="/src/scripts/timeline.ts"></script>
+
+
+  </main>
+
+  <Footer />
+</BaseLayout>

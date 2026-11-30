@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../config';
+
+---
+
+<BaseLayout title="Design & Devolopment Portfolio">
+  <Header />
+
+  <main id="home">
+	<section id="hero">
+	  <div class="hero-content">
+		<h3 class="subheading">Designer <span>|</span> Developer <span>|</span> Cyber Warrior</h3>
+		<h1 id="hero-heading">Ke'Mari<br>Pillors</h1>
+		<p class="hero-description" id="first-half">Whether it's hardware or software, front-end or back-end,
+			I'm your man. Using my creative vision and broad range of 
+			technical skills, I deliver products and services
+			that are effective, secure, and captivating.</p>
+	  </div>
+	  <div class="hero-portrait">
+		<img src="/src/images/home-image.webp" id="hero-portrait" alt="Ke'Mari Pillors portrait">
+	  </div>
+	  <div class="cta-box">
+		<a class="cta" href="#contact">Hire Me</a>
+	  </div>
+	</section>
+	<hr>
+	<section id="projects">
+		<h2 id="topic-heading">A specialist in...</h2>
+		<div class="project-buttons">
+			<button type="button" aria-pressed="false" data-project-button = 0 id="button1">
+				<img src="/src/images/design-bulb.png" id="design-button" alt="Design section selector">
+			</button>
+
+			<button type="button" aria-pressed="true" data-project-button = 1 id="button2" class="active">
+				<img src="/src/images/dev-bulb2.png" id="dev-button" alt="Development section button">
+			</button>
+
+			{projects.map((category, categoryIndex) => (
+    		<div
+    		    class="project-category"
+    		    data-category-index={categoryIndex}
+    		    hidden = {categoryIndex !== 1}
+    		>
+				<div class="project-category-content">
+					{category.map((project, index) => (
+						<ProjectCard
+							{...project}
+							reverse={(index + categoryIndex) % 2 === 0}
+						/>
+					))}
+				</div>
+    		</div>
+			))}
+		</div>
+		
+
+		<script>
+            const buttons = document.querySelectorAll<HTMLButtonElement>('[data-project-button]');
+            const categories = document.querySelectorAll<HTMLElement>('.project-category');
+            const runningAnimations = new WeakMap<HTMLElement, Animation>();
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            function setCategoryOpen(category: HTMLElement, open: boolean): void {
+                const previousAnimation = runningAnimations.get(category);
+                previousAnimation?.cancel();
+                runningAnimations.delete(category);
+
+                // Close category
+                if (!open) {
+                    category.hidden = true;
+                    return;
+                }
+
+                // Do not replay the animation for an already-open category.
+                if (!category.hidden && !previousAnimation) return;
+
+                // Reveal section then measure the natural expanded height.
+                category.hidden = false;
+                if (reducedMotion.matches) return;
+
+                const computed = getComputedStyle(category);
+                const fullHeight = category.getBoundingClientRect().height;
+                const fullPaddingTop = computed.paddingTop;
+                const fullPaddingBottom = computed.paddingBottom;
+                const borderHeight = parseFloat(computed.borderTopWidth) || 0;
+
+                // Start with the two decorative lines together; animate open.
+                const animation = category.animate(
+                    [
+                        {
+                            height: `${borderHeight}px`,
+                            paddingTop: '0px',
+                            paddingBottom: '0px',
+                        },
+                        {
+                            height: `${fullHeight}px`,
+                            paddingTop: fullPaddingTop,
+                            paddingBottom: fullPaddingBottom,
+                        },
+                    ],
+                    { duration: 700, easing: 'ease-in' }
+                );
+
+                runningAnimations.set(category, animation);
+                animation.onfinish = () => {
+                    if (runningAnimations.get(category) !== animation) return;
+                    runningAnimations.delete(category);
+                };
+            }
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const selected = button.dataset.projectButton;
+                    const wasActive = button.classList.contains('active');
+
+                    buttons.forEach(btn => {
+                        const isActive = btn.dataset.projectButton === selected && !wasActive;
+                        btn.classList.toggle('active', isActive);
+                        btn.setAttribute('aria-pressed', String(isActive));
+                    });
+
+                    categories.forEach(category => {
+                        setCategoryOpen(category, !wasActive && category.dataset.categoryIndex === selected);
+                    });
+                });
+            });
+
+		</script>
+	  
+	</section>
+  </main>
+
+  <Footer />
+</BaseLayout>

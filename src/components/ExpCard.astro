@@ -1,0 +1,43 @@
+
+---
+const { company, position, duration, skills, bullets } = Astro.props;
+---
+
+<div class="experience-box">
+    <h3>{company}</h3>
+    <h2>{position}</h2>
+    <p>{duration}</p>
+
+    <img
+        src="/src/images/spider.png"
+        alt="bullet point icon with a spider"
+        class="bullet"
+        aria-hidden="true"
+    />
+
+    <div class="info-box">
+        <div class="bullet-viewer">
+            <!-- Main display -->
+            <div class="bullet-display" aria-live="polite">
+                <p>{bullets[0]}</p>
+            </div>
+
+            <!-- Bullet thumbnails -->
+            <ul class="bullet-thumbnails" aria-label="Experience highlights">
+                {bullets.map((bullet: string, index: number) => (
+                    <li>
+                        <button
+                            type="button"
+                            class:list={['bullet-thumbnail', { active: index === 0 }]}
+                            aria-pressed={index === 0}
+                            data-bullet-index={index}
+                            data-bullet-text={bullet}
+                        >
+                            {bullet.split(' ')[0]}...
+                        </button>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </div>
+</div>

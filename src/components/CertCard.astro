@@ -1,0 +1,45 @@
+---
+import ProjectModal from "./ProjectModal.astro";
+import type { Cert } from '../config';
+
+
+import 'swiper/css';
+
+interface Props extends Cert {
+    reverse?: boolean;
+}
+
+const { reverse = false, ...cert } = Astro.props;
+---
+
+<article class:list={['cert-card', { reverse }]}>
+
+  <!-- Project content -->
+    <div class="cert-content">
+
+        <div class="cert-text">
+            <h5 class="cert-code">{cert.code}</h5>
+            <h3 class="cert-title">{cert.name}</h3>
+            <h4 class="cert-number">{cert.badgeNumber}</h4>
+        </div>
+
+        <div class="cert-image">
+            <button 
+            type="button"
+            class="cert-modal-trigger"
+            aria-label={`View ${cert.name} certificate`}>
+
+                <img src={cert.image} alt={cert.name} class="cert-thumbnail" />
+
+            </button>
+        </div>
+
+    </div>
+
+    <div class="modal-container">
+        <ProjectModal {...cert} title={cert.name} />
+    </div>
+
+</article>
+
+<script src="/src/scripts/modalElements.ts"></script>

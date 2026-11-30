@@ -1,0 +1,42 @@
+---
+import { ShaderBackground } from "../components/bgShader";
+
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+
+---
+
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{title} | Ke'Mari Pillors</title>
+        <meta name="author" content="Ke'Mari Pillors">
+        <meta name="description" content="Ke'Mari Pillors - Designer | Developer | Cyber Warrior 
+        - Specializing in creating effective, secure, and captivating digital solutions through a combination of creative vision and technical expertise.">
+        <meta name="keywords" content="Ke'Mari, Pillors, web, design, development, cybersecurity, graphic design, software, developer, python, html, css, 
+        javascript, node.js, flask, rest api, portfolio, projects, resume">
+        <meta name="robots" content="index, Follow"/>
+        <link rel="stylesheet" href="/src/styles/main.scss">
+    </head>
+
+    <body>
+        <a class="to-top" href="#navbar" aria-label="Back to top" hidden>
+            <img src="/src/images/up-arrow.svg" alt="Back to top" />
+        </a>
+        <div class="shader-background" aria-hidden="true">
+            <ShaderBackground client:only="react" />
+        </div>
+        <div class="site-content">
+            <slot />
+        </div>
+
+        <script src="../scripts/main.ts"></script>
+    </body>
+
+</html>

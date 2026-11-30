@@ -1,0 +1,161 @@
+---
+
+import { currentYear } from '../config';
+
+---
+
+<footer>
+    <section id="contact">
+        <div class="contact-text">
+            <h2>Let's Connect.</h2>
+            <h4>Questions, work, or just a hello.<br>
+            All Welcome.</h4>
+            <button class="email" data-copy="kemaripillors@gmail.com">
+                <h5 class="email-text">kemaripillors@gmail.com </h5>
+                <img src="/src/images/copy.png" alt="Copy Email" />
+            </button>
+            <dialog id="email-notif">email copied!</dialog>
+        </div>
+        
+        <form class="contact-form" id="contact-form" novalidate>
+            <div class="top-row">
+                <div class="field">
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        maxlength="80"
+                        placeholder="Name / Organization"
+                        aria-label="Name or organization"
+                        aria-describedby="msgName"
+                        required
+                    />
+                    <span id="msgName" class="error" aria-live="polite"></span>
+                </div>
+            
+                <div class="field">
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        maxlength="50"
+                        placeholder="Email"
+                        aria-label="Email address"
+                        aria-describedby="msgEmail"
+                        required
+                    />
+                    <span id="msgEmail" class="error" aria-live="polite"></span>
+                </div>
+            </div>
+        
+            <div class="field">
+                <textarea
+                    id="message"
+                    name="message"
+                    class="large"
+                    maxlength="200"
+                    placeholder="Message..."
+                    aria-label="Message"
+                    aria-describedby="msgMessage"
+                    required
+                ></textarea>
+                <span id="msgMessage" class="error" aria-live="polite"></span>
+            </div>
+        
+            <button type="submit" id="submit" disabled>Send Message</button>
+        </form>
+
+    </section>
+
+    <section class="footer-notes">
+        <div class="footer-info">
+            <h5>&copy; <span id="current-year">{currentYear}</span> KP</h5>
+
+        </div>
+        <div class="footer-links">
+            <ul class="socials">
+                <li><a href="https://www.linkedin.com/in/kemari-p-137727260/" rel="noopener" target="_blank"><img src="/src/images/icons/socials/linkedin.svg" alt="linkedin"></a></li>
+                <li><a href="https://github.com/keykonquest" rel="noopener" target="_blank"><img src="/src/images/icons/socials/github.svg" alt="Github"></a></li>
+            </ul>
+        </div>
+    </section>
+
+</footer>
+
+<script>
+
+    function completeMessage() {
+        const name = document.getElementById('name') as HTMLInputElement | null;
+	    const msgName = document.getElementById('msgName') as HTMLInputElement | null;
+	    const email = document.getElementById('email') as HTMLInputElement | null;
+	    const msgEmail = document.getElementById('msgEmail') as HTMLInputElement | null;
+
+	    let formValid = true;
+
+	    // Validate name only contains letters and common name symbols
+        if ( !name || !/^[A-Za-z/D'-]{2,}$/.test(name.value.trim())) {
+	    	formValid = false;
+           if (msgName) msgName.textContent = `Can only contain letters, " ' ", and " - " `;
+        } else {
+	    	formValid = true;
+        	if (msgName) msgName.textContent = "";
+	    }
+
+	    // Validate email is in correct format
+	    if (!email || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.value.trim())) {
+	    	formValid = false;
+	       	if (msgEmail) msgEmail.textContent = `Enter a valid email address`;
+	    } else {
+	    	formValid = true;
+	    	if (msgEmail)msgEmail.textContent = "";
+	    }
+    }
+
+    const emailBtn = document.querySelector<HTMLButtonElement>('.email');
+    const emailText = document.querySelector<HTMLHeadingElement>('.email-text');
+    const emailNotif = document.querySelector<HTMLDialogElement>('#email-notif');
+    const originalText = emailText?.textContent ?? "";
+    const breakpoint = window.matchMedia("(max-width: 1024px)");
+
+    let notificationTimer: ReturnType<typeof setTimeout> | undefined;
+
+    function resetEmailNotification() {
+        clearTimeout(notificationTimer);
+
+        if (emailText) {
+            emailText.textContent = originalText;
+        }
+
+        if (emailNotif) {
+            emailNotif.style.display = "none";
+        }
+    }
+
+    emailBtn?.addEventListener("click", async () => {
+        const copyText = emailBtn.getAttribute("data-copy");
+
+        try {
+            await navigator.clipboard.writeText(copyText ?? "");
+
+            // Reset previous notification and timer
+            resetEmailNotification();
+
+            if (emailText && breakpoint.matches) {
+                emailText.textContent = "Email copied!";
+            } else if (emailNotif) {
+                emailNotif.textContent = "Email copied!";
+                emailNotif.style.display = "block";
+
+                notificationTimer = setTimeout(() => {
+                    resetEmailNotification();
+                }, 1500);
+            }
+
+        } catch (err) {
+            console.error("Failed to copy:", err);
+        }
+    });
+
+    // Reset whenever the viewport crosses the breakpoint
+    breakpoint.addEventListener("change", resetEmailNotification);
+</script>
