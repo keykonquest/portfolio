@@ -1304,6 +1304,43 @@ footer {
                     outline-offset: 3px;
                 }
             }
+            // Contact submission feedback
+
+
+            .form-status {
+                margin: 0;
+                overflow-wrap: anywhere;
+
+                &:empty {
+                    display: none;
+                }
+            }
+
+            #contact-challenge {
+                min-width: 0; 
+            }
+
+            &[data-state="submitting"] {
+                button[type="submit"] {
+                    cursor: wait;
+                }
+            }
+
+            &[data-state="success"] {
+                .form-status {
+                    color: #2e9d60;
+                }
+            }
+
+            &[data-state="error"] {
+                .form-status {
+                    color: #dc4545;
+                }
+            }
+
+            button[type="submit"]:disabled { 
+                opacity: .65;
+            }
         }
     }
 

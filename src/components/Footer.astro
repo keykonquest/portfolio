@@ -1,5 +1,6 @@
 ---
 
+import { CONTACT_LIMITS } from '../utils/contactValidation';
 import { currentYear } from '../config';
 import copy from '../images/copy.png';
 import linkedIn from '../images/icons/socials/linkedin.svg';
@@ -20,14 +21,14 @@ import github from '../images/icons/socials/github.svg';
             <dialog id="email-notif">email copied!</dialog>
         </div>
         
-        <form class="contact-form" id="contact-form" novalidate>
+        <form class="contact-form" id="contact-form" method="post" novalidate data-endpoint={import.meta.env.PUBLIC_CONTACT_ENDPOINT} data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}>
             <div class="top-row">
                 <div class="field">
                     <input
                         type="text"
                         id="name"
                         name="name"
-                        maxlength="80"
+                        maxlength={CONTACT_LIMITS.name.max}
                         placeholder="Name / Organization"
                         aria-label="Name or organization"
                         aria-describedby="msgName"
@@ -41,7 +42,7 @@ import github from '../images/icons/socials/github.svg';
                         type="email"
                         id="email"
                         name="email"
-                        maxlength="50"
+                        maxlength={CONTACT_LIMITS.email.max}
                         placeholder="Email"
                         aria-label="Email address"
                         aria-describedby="msgEmail"
@@ -56,7 +57,7 @@ import github from '../images/icons/socials/github.svg';
                     id="message"
                     name="message"
                     class="large"
-                    maxlength="200"
+                    maxlength={CONTACT_LIMITS.message.max}
                     placeholder="Message..."
                     aria-label="Message"
                     aria-describedby="msgMessage"
@@ -65,7 +66,16 @@ import github from '../images/icons/socials/github.svg';
                 <span id="msgMessage" class="error" aria-live="polite"></span>
             </div>
         
-            <button type="submit" id="submit" disabled>Send Message</button>
+            <div id="contact-challenge"></div>
+            <noscript>Please use the email address to contact me.</noscript>
+            <button type="submit" id="submit">Send Message</button>
+            <p
+                id="formStatus"
+                class="form-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            ></p>
         </form>
 
     </section>
@@ -87,32 +97,7 @@ import github from '../images/icons/socials/github.svg';
 
 <script>
 
-    function completeMessage() {
-        const name = document.getElementById('name') as HTMLInputElement | null;
-	    const msgName = document.getElementById('msgName') as HTMLInputElement | null;
-	    const email = document.getElementById('email') as HTMLInputElement | null;
-	    const msgEmail = document.getElementById('msgEmail') as HTMLInputElement | null;
-
-	    let formValid = true;
-
-	    // Validate name only contains letters and common name symbols
-        if ( !name || !/^[A-Za-z/D'-]{2,}$/.test(name.value.trim())) {
-	    	formValid = false;
-           if (msgName) msgName.textContent = `Can only contain letters, " ' ", and " - " `;
-        } else {
-	    	formValid = true;
-        	if (msgName) msgName.textContent = "";
-	    }
-
-	    // Validate email is in correct format
-	    if (!email || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.value.trim())) {
-	    	formValid = false;
-	       	if (msgEmail) msgEmail.textContent = `Enter a valid email address`;
-	    } else {
-	    	formValid = true;
-	    	if (msgEmail)msgEmail.textContent = "";
-	    }
-    }
+    import '../scripts/contact';
 
     const emailBtn = document.querySelector<HTMLButtonElement>('.email');
     const emailText = document.querySelector<HTMLHeadingElement>('.email-text');
