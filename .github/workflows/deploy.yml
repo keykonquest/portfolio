@@ -24,6 +24,9 @@ jobs:
 
       - name: Install, build, and upload Astro site
         uses: withastro/action@v6
+        env:
+          PUBLIC_CONTACT_ENDPOINT: ${{ vars.PUBLIC_CONTACT_ENDPOINT }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_KEY }}
         with:
           node-version: 24
 
