@@ -189,6 +189,7 @@ function initialize(): void {
                 sitekey: form.dataset.sitekey,
                 action: 'contact',
                 size: 'flexible',
+                appearance: 'interaction-only',
                 callback: (value: string) => { token = value; ready = true; refreshButton(); },
                 'expired-callback': () => { token = ''; refreshButton(); },
                 'error-callback': () => { token = ''; refreshButton(); if (formState !== 'submitting') setFormState('error', 'Verification failed. Please retry or use email.'); }
