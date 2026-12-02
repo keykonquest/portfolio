@@ -46,7 +46,7 @@
             visibility: visible;
             opacity: 1;
             pointer-events: auto;
-            transform: translateX(34%) rotate(-22deg);
+            transform: translateX(27%) rotate(-22deg);
 
             transition:
                 transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
@@ -60,6 +60,7 @@
         inset: 0;
         top: -21%;
         height: 130vh;
+        width: min(100vw,700px);
         background-color: rgba(0,0,0,0.95);
         backdrop-filter: blur(999px);
         z-index: 0;
@@ -69,7 +70,7 @@
         position: relative;
         z-index: 1;
         text-align: end;
-        transform: translateX(-80px) translateY(80px) rotate(22deg);
+        transform: translateX(-50px) translateY(80px) rotate(22deg);
         transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 
         a {
@@ -1041,7 +1042,7 @@ hr {
 
 .mobile-navbar-list {
     margin: 0;
-    padding-inline: 5% 2.5%;
+    padding-inline: 5% 4.5%;
     line-height: 2;
 }
 
@@ -1442,6 +1443,7 @@ footer {
         font-size: var(--heading);
         margin-block: 0;
         text-shadow: rgba(0,0,0,.55) 3px 3px 20px;
+        cursor: pointer;
     }
 
     .subheading {
@@ -1450,6 +1452,7 @@ footer {
         font-size: clamp(1rem, 1.25vw, 1.25rem);
         color: vars.$accent;
         margin-block: 8% 1em;
+        cursor: pointer;
 
         span {
             margin-inline: 2.5%;
