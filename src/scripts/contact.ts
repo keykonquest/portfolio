@@ -190,9 +190,25 @@ function initialize(): void {
                 action: 'contact',
                 size: 'flexible',
                 appearance: 'interaction-only',
-                callback: (value: string) => { token = value; ready = true; refreshButton(); },
-                'expired-callback': () => { token = ''; refreshButton(); },
-                'error-callback': () => { token = ''; refreshButton(); if (formState !== 'submitting') setFormState('error', 'Verification failed. Please retry or use email.'); }
+                callback: (value: string) => {
+                    token = value;
+                    ready = true;
+                    challenge.hidden = true;
+                    refreshButton();
+                },
+                'expired-callback': () => {
+                    token = '';
+                    challenge.hidden = false;
+                    refreshButton();
+                },
+                'error-callback': () => {
+                    token = '';
+                    challenge.hidden = false;
+                    refreshButton();
+
+                    if (formState !== 'submitting')
+                        setFormState('error', 'Verification failed. Please retry or use email.');
+                }
             });
         } catch { setFormState('error', 'Verification unavailable. Please use email.'); }
     };
@@ -239,6 +255,7 @@ form?.addEventListener('submit', async event => {
     } catch (error) {
         setFormState('error', error instanceof SubmissionError ? error.message : 'Delivery could not be confirmed. Please retry or use email.');
     } finally {
+        if (challenge) challenge.hidden = false;
         if (widget !== undefined) browser.turnstile?.reset(widget);
         refreshButton();
     }
