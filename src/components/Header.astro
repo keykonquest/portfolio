@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <li><a href={`${base}#projects`}>Projects</a></li>
       <li><a href={`${base}/about`}>About</a></li>
       <li><a href=#contact>Contact</a></li>
-      <li><a href={`${base}${resume}`} download>Resume <img class='download' src={download.src}></a></li>
+      <li><a href={resume} download>Resume <img class='download' src={download.src}></a></li>
   </ul>
 
   <div id="mobile-menu" class="navbar-menu" inert>
@@ -27,7 +27,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <li><a href={`${base}#projects`}>Projects</a></li>
       <li><a href={`${base}/about`}>About</a></li>
       <li><a href=#contact>Contact</a></li>
-      <li><a href={`${base}${resume}`} download><img class='download' src={download.src}> Resume</a></li>
+      <li><a href={resume} download><img class='download' src={download.src}> Resume</a></li>
     </ul>
   </div>
 
