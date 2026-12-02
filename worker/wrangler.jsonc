@@ -7,7 +7,7 @@
   "vars": {
     "ALLOWED_ORIGINS": "https://keykonquest.github.io",
     "TURNSTILE_HOSTNAMES": "keykonquest.github.io",
-    "CONTACT_FROM": "Portfolio <onboarding@resend.dev>",
+    "CONTACT_FROM": "Portfolio <onboarding@resend.dev>"
   },
   "ratelimits": [
     {"name":"IP_LIMIT","namespace_id":"1001","simple":{"limit":5,"period":60}},
@@ -18,7 +18,7 @@
       "vars": {
         "ALLOWED_ORIGINS":"http://localhost:4321,http://127.0.0.1:4321",
         "TURNSTILE_HOSTNAMES":"localhost,127.0.0.1",
-        "CONTACT_FROM":"Portfolio <onboarding@resend.dev>",
+        "CONTACT_FROM":"Portfolio <onboarding@resend.dev>"
       },
       "ratelimits": [
         {"name":"IP_LIMIT","namespace_id":"1003","simple":{"limit":5,"period":60}},
